@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama # Or set to 'none' if you don't use embeddings
+      image: none
+      audio:
+        speech: none
+        transcription: none
+
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:4b
+
+assistant:
+  max-tool-rounds: ${MAX_TOOLS_CALLS:5}
+  max-conversations: 1000
+  max-turns: 20
+  default-city: ${USER_CITY:Mumbai}
+  zone-id: ${ZONE_ID:Asia/Kolkata}
+
+logging:
+  level:
+    root: INFO
+    com.example.ai_assistance: INFO
